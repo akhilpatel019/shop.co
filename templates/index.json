@@ -247,6 +247,79 @@
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0
       }
+    },
+    "nw_reviews_U8yyXM": {
+      "type": "nw-reviews",
+      "blocks": {
+        "nw_review_slide_jWMLxQ": {
+          "type": "nw-review-slide",
+          "settings": {
+            "star_rating": 5,
+            "heading": "Sarah M.",
+            "review_desc": "<p>\"I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.”</p>"
+          }
+        },
+        "nw_review_slide_gEtEda": {
+          "type": "nw-review-slide",
+          "settings": {
+            "star_rating": 5,
+            "heading": "John Due",
+            "review_desc": "<p>I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.</p>"
+          }
+        },
+        "nw_review_slide_7kH4ih": {
+          "type": "nw-review-slide",
+          "settings": {
+            "star_rating": 5,
+            "heading": "Alex K.",
+            "review_desc": "<p>I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.</p>"
+          }
+        },
+        "nw_review_slide_qpAGHn": {
+          "type": "nw-review-slide",
+          "settings": {
+            "star_rating": 5,
+            "heading": "James L.",
+            "review_desc": "<p>I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.</p>"
+          }
+        },
+        "nw_review_slide_cY3rT3": {
+          "type": "nw-review-slide",
+          "settings": {
+            "star_rating": 5,
+            "heading": "Mooen",
+            "review_desc": "<p>I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "nw_review_slide_jWMLxQ",
+        "nw_review_slide_gEtEda",
+        "nw_review_slide_7kH4ih",
+        "nw_review_slide_qpAGHn",
+        "nw_review_slide_cY3rT3"
+      ],
+      "name": "NW Reviews",
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_delay": 3,
+        "is_hover_pause": true,
+        "heading": "OUR HAPPY CUSTOMERS",
+        "header_alignment": "left",
+        "heading_color": "",
+        "show-hide-btn": false,
+        "button_text": "shop all",
+        "button_link": "",
+        "button_type": "primary",
+        "button_alignment": "center",
+        "bg_type": "none",
+        "bg_color": "#fff",
+        "bg_gradient": "",
+        "padding_top_desktop": 52,
+        "padding_bottom_desktop": 52,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
     }
   },
   "order": [
@@ -254,6 +327,7 @@
     "nw_logo_carousel_BJ8P3x",
     "nw_featured_collection_CPA7cx",
     "nw_featured_collection_iNhVwk",
-    "nw_dress_style_LJTw7e"
+    "nw_dress_style_LJTw7e",
+    "nw_reviews_U8yyXM"
   ]
 }
