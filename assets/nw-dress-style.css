@@ -72,18 +72,19 @@
   border-color: rgba(0, 0, 0, 0.1);
 }
 
+@media screen and (min-width: 1240px) {
+  .nw-dress-style .page-width {
+    padding: 0px 0rem;
+  }
+}
+
 @media screen and (min-width: 1024px) {
   .nw-dress-style_container {
     border-radius: 40px;
     padding: 70px 64px 76px;
   }
 
-
-  .nw-dress-style .page-width {
-    padding: 0px 0rem ;
-}
-
-  .nw-dress-style .nw-section-header {
+ .nw-dress-style .nw-section-header {
     margin-bottom: 64px;
   }
 

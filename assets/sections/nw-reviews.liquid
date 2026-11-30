@@ -1,0 +1,336 @@
+{% assign shell_selector = 'nw-reviews.section-' | append: section.id %}
+{% render 'nw-section-shell' , selector: shell_selector %}
+
+{{ 'nw-reviews.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'nw-review-slider.js' | asset_url }}" defer="defer"></script>
+
+<nw-reviews
+  class="nw-reviews section-{{ section.id }}"
+  data-autoplay="{{ section.settings.enable_autoplay }}"
+  data-autoplay-delay="{{ section.settings.autoplay_delay | default: 3 }}"
+  data-pause-on-hover="{{ section.settings.is_hover_pause }}"
+>
+  <div
+    class="nw-reviews__container">
+    <div class="page-width">
+      <div class="nw-reviews__top">
+        {% render 'nw-section-header',
+          heading: section.settings.heading,
+          align: section.settings.header_alignment,
+          heading_color: section.settings.heading_color
+        %}
+
+        {%- if section.blocks.size > 1 -%}
+          <div class="nw-reviews__controls">
+            <button
+              type="button"
+              class="nw-reviews__btn nw-reviews__btn--prev"
+              aria-label="Previous review"
+            >
+              {{- 'slider_prev.svg' | inline_asset_content -}}
+            </button>
+            <button
+              type="button"
+              class="nw-reviews__btn nw-reviews__btn--next"
+              aria-label="Next review"
+            >
+              {{- 'slider_next.svg' | inline_asset_content -}}
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="nw-reviews__slider-wrap">
+        <div class="swiper nw-reviews__swiper">
+          <div class="swiper-wrapper">
+            {%- for block in section.blocks -%}
+              {% render 'nw-review-slide', block: block %}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show-hide-btn and section.settings.button_text != blank -%}
+      <div class="page-width">
+        <div class="nw-reviews__cta">
+          {% render 'nw-button',
+            text: section.settings.button_text,
+            link: section.settings.button_link,
+            type: section.settings.button_type,
+            align: section.settings.button_alignment
+          %}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</nw-reviews>
+
+
+
+{%  schema  %} 
+{
+    "name": "NW Reviews",
+    "settings": [
+        {
+            "type": "header",
+            "content": "SLIDER SETTINGS"
+        },
+         {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay Delay (Seconds)",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 3,
+      "unit": "s"
+    },
+    {
+        "type": "checkbox",
+        "default": true,
+        "id": "is_hover_pause",
+        "label": "Pause on Hover"
+    },
+    {
+        "type": "header",
+        "content": "SECTION HEADER"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Title"
+      },
+      {
+        "type": "select",
+        "id": "header_alignment",
+        "label": "Header Alignment",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          }, {
+            "value": "center",
+            "label": "Center"
+          }, {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "HEADER COLORS"
+      }, {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading Color"
+      }, {
+        "type": "header",
+        "content": "CTA BUTTON"
+      }, {
+        "type": "checkbox",
+        "label": "Show/Hide",
+        "default": false,
+        "id": "show-hide-btn"
+      }, {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Label",
+        "default": "shop all",
+        "visible_if": "{{ section.settings.show-hide-btn == true }}"
+      }, {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button Link",
+        "visible_if": "{{ section.settings.show-hide-btn == true }}"
+      }, {
+        "type": "select",
+        "id": "button_type",
+        "label": "Button Type",
+        "default": "primary",
+        "options": [
+          {
+            "label": "Primary",
+            "value": "primary"
+          }, {
+            "label": "Secondary",
+            "value": "secondary"
+          }
+        ],
+        "visible_if": "{{ section.settings.show-hide-btn == true }}"
+      }, {
+        "type": "select",
+        "id": "button_alignment",
+        "label": "Button Alignment",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          }, {
+            "value": "center",
+            "label": "Center"
+          }, {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "visible_if": "{{ section.settings.show-hide-btn == true }}"
+      },{
+        "type": "header",
+        "content": "BACKGROUND"
+      }, {
+        "type": "select",
+        "id": "bg_type",
+        "label": "Background Type",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None (Transparent)"
+          }, {
+            "value": "color",
+            "label": "Solid Color"
+          }, {
+            "value": "gradient",
+            "label": "Gradient"
+          }, {
+            "value": "image",
+            "label": "Image"
+          }
+        ]
+      }, {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color",
+        "default": "#fff",
+        "visible_if": "{{ section.settings.bg_type == 'color' }}"
+      }, {
+        "type": "color_background",
+        "id": "bg_gradient",
+        "label": "Background Gradient",
+        "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+      }, {
+        "type": "image_picker",
+        "id": "bg_image",
+        "label": "Desktop Background Image",
+        "visible_if": "{{ section.settings.bg_type == 'image' }}"
+      }, {
+        "type": "image_picker",
+        "id": "bg_image_mobile",
+        "label": "Mobile Background Image",
+        "visible_if": "{{ section.settings.bg_type == 'image' }}"
+      }, {
+        "type": "header",
+        "content": "SECTION SPACING"
+      }, {
+        "type": "range",
+        "id": "padding_top_desktop",
+        "label": "Desktop Top Padding",
+        "min": 0,
+        "max": 128,
+        "step": 4,
+        "unit": "px",
+        "default": 0
+      }, {
+        "type": "range",
+        "id": "padding_bottom_desktop",
+        "label": "Desktop Bottom Padding",
+        "min": 0,
+        "max": 128,
+        "step": 4,
+        "unit": "px",
+        "default": 0
+      }, {
+        "type": "range",
+        "id": "padding_top_mobile",
+        "label": "Mobile Top Padding",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 0
+      }, {
+        "type": "range",
+        "id": "padding_bottom_mobile",
+        "label": "Mobile Bottom Padding",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 0
+      }
+    ],
+    "blocks": [
+        {
+            "type": "nw-review-slide",
+            "name": "NW Review",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "REVIEW"
+                },
+                {
+                    "type": "range",
+                    "default": 5,
+                    "id": "star_rating",
+                    "label": "Rating out of 5",
+                    "max": 5,
+                    "min": 1,
+                    "step": 1
+                },
+                {
+                    "type": "text",
+                    "default": "John Due",
+                    "id": "heading",
+                    "label": "Name"
+                },
+                {
+                    "type": "richtext",
+                    "id": "review_desc",
+                    "default": "<p>I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.</p>",
+                    "label": "Description"
+                }
+            ]
+        }
+    ],
+    "tag": "section",
+    "presets": [
+        {
+            "name": "NW Reviews",
+            "category": "NW SECTIONS",
+            "blocks": [
+                {
+                    "type": "nw-review-slide"
+                },
+                {
+                    "type": "nw-review-slide"
+                },
+                {
+                    "type": "nw-review-slide"
+                },
+                {
+                    "type": "nw-review-slide"
+                },
+                {
+                    "type": "nw-review-slide"
+                }
+
+            ]
+        }
+    ]
+}
+{% endschema %}
+

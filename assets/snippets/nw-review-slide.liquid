@@ -1,0 +1,40 @@
+{% comment %}
+  Renders a single review card slide.
+  @param {object} block - The nw-review-slide block object.
+{% endcomment %}
+
+{%- liquid
+  assign rating = block.settings.star_rating | default: 5 | round
+  assign reviewer_name = block.settings.heading
+  assign review_text = block.settings.review_desc
+-%}
+
+<div class="swiper-slide nw-reviews__slide" {{ block.shopify_attributes }}>
+  <article class="nw-review-card">
+    <div class="nw-review-card__stars" aria-label="{{ rating }} out of 5 stars">
+      {%- for i in (1..rating) -%}
+        <span class="nw-review-card__star" aria-hidden="true">
+          {{- 'nw-star-icon.svg' | inline_asset_content -}}
+        </span>
+      {%- endfor -%}
+    </div>
+
+    {%- if reviewer_name != blank -%}
+      <div class="nw-review-card__author">
+        <h3 class="nw-review-card__name">{{ reviewer_name | escape }}</h3>
+        <span class="nw-review-card__verified" aria-label="Verified buyer" title="Verified buyer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#01AB31"/>
+            <path d="M8.5 12.5L10.8 14.8L15.5 9.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+    {%- endif -%}
+
+    {%- if review_text != blank -%}
+      <div class="nw-review-card__desc rte">
+        {{ review_text }}
+      </div>
+    {%- endif -%}
+  </article>
+</div>
